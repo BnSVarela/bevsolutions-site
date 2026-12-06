@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BEV Solutions — Desenvolvimento de Aplicativos</title>
-<meta name="description" content="BEV Solutions desenvolve aplicativos móveis e soluções de software sob medida. Entre em contato: varela@bevsolutions.app.br">
+<title>BEV Solutions — Aplicativos institucionais Hipercubo</title>
+<meta name="description" content="BEV Solutions publica os aplicativos institucionais do Colégio Hipercubo. Aqui estão o suporte, as políticas de privacidade e os termos de serviço.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,7 +20,9 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
   body{
     font-family:'Inter',system-ui,sans-serif;
     color:var(--ink);
@@ -28,13 +30,16 @@
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
 
   header{
     border-bottom:1px solid var(--line);
     padding:20px 0;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(140%) blur(8px);
+    position:sticky;top:0;z-index:10;
   }
-  .nav{display:flex;align-items:center;justify-content:space-between}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
   .mark{
     width:38px;height:38px;border-radius:10px;
@@ -43,63 +48,99 @@
     font-family:'Sora',sans-serif;font-weight:700;font-size:19px;
   }
   .brand strong{font-family:'Sora',sans-serif;font-size:17px;letter-spacing:-.01em}
-  .nav a.link{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;margin-left:24px}
+  .nav-links{display:flex;flex-wrap:wrap;gap:8px 20px}
+  .nav a.link{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s ease}
   .nav a.link:hover{color:var(--indigo)}
+  a:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
 
   .hero{
-    padding:88px 0 72px;
+    padding:72px 0 56px;
     background:
+      linear-gradient(180deg, rgba(39,72,196,.06), transparent 58%),
       radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0) 0 0/26px 26px,
       var(--paper);
   }
-  .hero .eyebrow{
-    font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--indigo);margin-bottom:16px;
+  .hero .brand-line{
+    font-family:'Sora',sans-serif;font-weight:700;
+    font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;
+    margin-bottom:14px;
   }
   .hero h1{
     font-family:'Sora',sans-serif;font-weight:700;
-    font-size:clamp(32px,5.5vw,52px);line-height:1.12;letter-spacing:-.02em;
-    max-width:640px;
+    font-size:clamp(22px,3.4vw,30px);line-height:1.25;letter-spacing:-.02em;
+    max-width:640px;color:var(--ink);
   }
-  .hero p{margin-top:20px;max-width:560px;font-size:18px;color:var(--muted)}
-  .hero .cta{
-    display:inline-block;margin-top:32px;background:var(--indigo);color:#fff;
-    text-decoration:none;font-weight:600;font-size:15px;
-    padding:13px 26px;border-radius:10px;
+  .hero p{margin-top:16px;max-width:560px;font-size:17px;color:var(--muted)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    text-decoration:none;font-weight:600;font-size:14px;
+    padding:12px 18px;border-radius:10px;
+    transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
   }
-  .hero .cta:hover{background:var(--indigo-dark)}
-  .hero .cta:focus-visible,a:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+  .btn-primary{background:var(--indigo);color:#fff}
+  .btn-primary:hover{background:var(--indigo-dark)}
+  .btn-ghost{color:var(--indigo);border:1px solid #C9D2F0;background:#fff}
+  .btn-ghost:hover{border-color:var(--indigo)}
+  @media (prefers-reduced-motion: no-preference){
+    .btn:hover{transform:translateY(-1px)}
+  }
 
-  section{padding:64px 0}
+  section{padding:56px 0}
   .section-title{
-    font-family:'Sora',sans-serif;font-weight:700;font-size:26px;letter-spacing:-.01em;
-    margin-bottom:32px;
+    font-family:'Sora',sans-serif;font-weight:700;font-size:24px;letter-spacing:-.01em;
+    margin-bottom:10px;
   }
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-  .card{
-    background:var(--wash);border:1px solid var(--line);border-radius:14px;
-    padding:26px;
-  }
-  .card h3{font-family:'Sora',sans-serif;font-size:17px;font-weight:600;margin-bottom:8px}
-  .card p{font-size:15px;color:var(--muted)}
-  .card .icon{
-    width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
-    color:var(--indigo);font-size:17px;
-  }
+  .section-lead{color:var(--muted);font-size:16px;max-width:560px;margin-bottom:28px}
 
-  .contact{background:var(--wash);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .contact p{color:var(--muted);max-width:540px}
-  .contact .email{
+  .app-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .app-row{
+    display:grid;gap:10px 24px;
+    grid-template-columns:1fr;
+    padding:22px 0;border-bottom:1px solid var(--line);
+  }
+  @media (min-width:720px){
+    .app-row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+  }
+  .app-row h3{
+    font-family:'Sora',sans-serif;font-size:18px;font-weight:600;margin-bottom:4px;
+  }
+  .app-row .pkg{font-size:13px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .app-row .desc{font-size:15px;color:var(--muted);margin-top:8px}
+  .app-links{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:14px}
+  .app-links a{color:var(--indigo);font-weight:500;text-decoration:none;transition:opacity .2s ease}
+  .app-links a:hover{text-decoration:underline;opacity:.85}
+  .note{font-size:13px;color:var(--muted)}
+
+  .docs{background:var(--wash);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .doc-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .doc-list li{
+    display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;
+    padding-bottom:12px;border-bottom:1px solid var(--line);
+  }
+  .doc-list li:last-child{border-bottom:0;padding-bottom:0}
+  .doc-list a{color:var(--indigo);font-weight:600;text-decoration:none}
+  .doc-list a:hover{text-decoration:underline}
+  .doc-list span{color:var(--muted);font-size:14px}
+
+  .support p{color:var(--muted);max-width:560px}
+  .support .email{
     display:inline-block;margin-top:18px;font-family:'Sora',sans-serif;font-weight:600;
     font-size:clamp(18px,3vw,24px);color:var(--indigo);text-decoration:none;
     border-bottom:2px solid var(--indigo);padding-bottom:2px;
   }
+  .support .meta{margin-top:18px;font-size:14px;color:var(--muted);max-width:560px}
 
-  footer{padding:36px 0;font-size:13px;color:var(--muted)}
+  .company{
+    padding:28px 0 8px;font-size:14px;color:var(--muted);
+  }
+  .company strong{color:var(--ink);font-weight:600}
+
+  footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
   footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
   footer a{color:var(--muted)}
   footer a:hover{color:var(--indigo)}
+
 </style>
 </head>
 <body>
@@ -107,64 +148,122 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#"><span class="mark">B</span><strong>BEV Solutions</strong></a>
-    <nav>
-      <a class="link" href="#servicos">Serviços</a>
-      <a class="link" href="#contato">Contato</a>
+    <nav class="nav-links" aria-label="Principal">
+      <a class="link" href="#aplicativos">Aplicativos</a>
+      <a class="link" href="#documentos">Documentos</a>
+      <a class="link" href="#suporte">Suporte</a>
     </nav>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Software &amp; Aplicativos</div>
-    <h1>Aplicativos e sistemas sob medida, do conceito à publicação.</h1>
-    <p>A BEV Solutions desenvolve aplicativos móveis e soluções de software para empresas e organizações, cuidando de todo o ciclo: projeto, desenvolvimento, publicação nas lojas e manutenção.</p>
-    <a class="cta" href="#contato">Fale com a gente</a>
-  </div>
-</section>
-
-<section id="servicos">
-  <div class="wrap">
-    <h2 class="section-title">O que fazemos</h2>
-    <div class="cards">
-      <div class="card">
-        <div class="icon">📱</div>
-        <h3>Aplicativos móveis</h3>
-        <p>Apps Android e iOS desenvolvidos sob medida e publicados na Google Play e na App Store.</p>
-      </div>
-      <div class="card">
-        <div class="icon">⚙️</div>
-        <h3>Sistemas e integrações</h3>
-        <p>Ferramentas internas, automações e integrações entre sistemas para simplificar a operação do dia a dia.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🔄</div>
-        <h3>Manutenção e evolução</h3>
-        <p>Acompanhamento contínuo dos aplicativos publicados: atualizações, correções e novas funcionalidades.</p>
-      </div>
+    <p class="brand-line">BEV Solutions</p>
+    <h1>Presença pública dos aplicativos institucionais do Colégio Hipercubo.</h1>
+    <p>Este site reúne suporte, políticas de privacidade e termos de serviço dos apps publicados nas lojas. Não é um site comercial — a BEV Solutions desenvolve e mantém esses aplicativos para o Colégio Hipercubo.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#aplicativos">Ver aplicativos</a>
+      <a class="btn btn-ghost" href="#suporte">Contato de suporte</a>
     </div>
   </div>
 </section>
 
-<section id="contato" class="contact">
+<section id="aplicativos">
   <div class="wrap">
-    <h2 class="section-title">Contato</h2>
-    <p>Quer conversar sobre um projeto ou tirar dúvidas sobre nossos aplicativos? Escreva para a gente:</p>
-    <a class="email" href="mailto:varela@bevsolutions.app.br">varela@bevsolutions.app.br</a>
+    <h2 class="section-title">Aplicativos publicados</h2>
+    <p class="section-lead">Apps Android e iOS do ecossistema Hipercubo, publicados pelo desenvolvedor Bruno Varela / BEV Solutions.</p>
+
+    <div class="app-list">
+      <article class="app-row">
+        <div>
+          <h3>Hipercubo - Refeições</h3>
+          <p class="pkg">br.edu.hipercubo.controleeventos</p>
+          <p class="desc">Ferramenta operacional (kiosk) para emissão e controle de cupons de refeição e eventos.</p>
+        </div>
+        <div class="app-links">
+          <a href="privacidade-hipercubo-refeicoes.html">Privacidade</a>
+          <a href="termos-hipercubo-refeicoes.html">Termos de Serviço</a>
+        </div>
+      </article>
+
+      <article class="app-row">
+        <div>
+          <h3>HiperCubo Família</h3>
+          <p class="pkg">br.edu.hipercubo.familia</p>
+          <p class="desc">Acesso dos responsáveis ao ERP: alunos vinculados, documentos e agenda de retirada, conforme permissões da escola.</p>
+        </div>
+        <div class="app-links">
+          <a href="privacidade.html">Privacidade (geral)</a>
+          <a href="termos-hipercubo-familia.html">Termos de Serviço</a>
+          <span class="note">Página de privacidade dedicada ainda não publicada</span>
+        </div>
+      </article>
+
+      <article class="app-row">
+        <div>
+          <h3>HiperCubo Funcionários</h3>
+          <p class="pkg">br.edu.hipercubo.funcionarios</p>
+          <p class="desc">Acesso operacional da portaria ao ERP: chegada e embarque conforme permissões da instituição.</p>
+        </div>
+        <div class="app-links">
+          <a href="privacidade.html">Privacidade (geral)</a>
+          <a href="termos-hipercubo-funcionarios.html">Termos de Serviço</a>
+          <span class="note">Página de privacidade dedicada ainda não publicada</span>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
+
+<section id="documentos" class="docs">
+  <div class="wrap">
+    <h2 class="section-title">Documentos legais</h2>
+    <p class="section-lead">Links públicos exigidos pelas lojas (Google Play e App Store): acessíveis sem login, em HTTPS.</p>
+    <ul class="doc-list">
+      <li>
+        <a href="privacidade.html">Política de Privacidade (geral)</a>
+        <span>Site e apps sem política dedicada</span>
+      </li>
+      <li>
+        <a href="privacidade-hipercubo-refeicoes.html">Privacidade — Hipercubo - Refeições</a>
+        <span>Política específica do app</span>
+      </li>
+      <li>
+        <a href="termos-hipercubo-refeicoes.html">Termos — Hipercubo - Refeições</a>
+      </li>
+      <li>
+        <a href="termos-hipercubo-familia.html">Termos — HiperCubo Família</a>
+      </li>
+      <li>
+        <a href="termos-hipercubo-funcionarios.html">Termos — HiperCubo Funcionários</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="suporte" class="support">
+  <div class="wrap">
+    <h2 class="section-title">Suporte</h2>
+    <p>Para dúvidas, problemas com os aplicativos, feedback ou pedidos de exclusão de conta (quando não for possível pelo próprio app), escreva para:</p>
+    <a class="email" href="mailto:varela@bevsolutions.app.br">varela@bevsolutions.app.br</a>
+    <p class="meta">Desenvolvedor (Google Play / App Store): <strong>Bruno Varela</strong><br>
+    Empresa: BEV Solutions Serviços de Desenvolvimento de Software LTDA — CNPJ 35.742.047/0001-05</p>
+  </div>
+</section>
+
+<div class="wrap company">
+  <p>A BEV Solutions mantém este domínio como endereço estável para as URLs de privacidade, termos e suporte informadas nas fichas das lojas.</p>
+</div>
 
 <footer>
   <div class="wrap">
     <span>© 2026 BEV Solutions Serviços de Desenvolvimento de Software LTDA · CNPJ 35.742.047/0001-05</span>
     <span>
-      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="privacidade.html">Privacidade</a>
       ·
-      <a href="termos-hipercubo-refeicoes.html">Termos — Hipercubo Refeições</a>
+      <a href="#aplicativos">Aplicativos</a>
       ·
-      <a href="termos-hipercubo-familia.html">Termos — HiperCubo Família</a>
-      ·
-      <a href="termos-hipercubo-funcionarios.html">Termos — HiperCubo Funcionários</a>
+      <a href="#suporte">Suporte</a>
     </span>
   </div>
 </footer>
